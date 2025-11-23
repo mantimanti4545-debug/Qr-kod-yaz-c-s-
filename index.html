@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>QR Kod Oluşturucu</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+</head>
+<body>
+    <h1>QR Kod Oluşturucu</h1>
+    <input type="text" id="metin" placeholder="Metni buraya yazın" style="width: 300px;">
+    <button onclick="qrOlustur()">Oluştur</button>
+    <div id="qrcode" style="margin-top:20px;"></div>
+
+    <script>
+        function qrOlustur() {
+            const metin = document.getElementById('metin').value;
+            const qrDiv = document.getElementById('qrcode');
+            qrDiv.innerHTML = ""; // Önceki QR kodu temizle
+            QRCode.toCanvas(metin, { width: 200, margin: 2 }, function (error, canvas) {
+                if (error) console.error(error);
+                qrDiv.appendChild(canvas);
+            });
+        }
+    </script>
+</body>
+</html>
